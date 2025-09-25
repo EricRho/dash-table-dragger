@@ -1,16 +1,17 @@
 {
-  "name": "table-dragger",
+  "name": "dash-table-dragger",
   "version": "2.0.5",
   "description": "Drag and sort columns and rows of table",
   "author": "sindu12jun <imleelijun@gmail.com>",
   "main": "dist/table-dragger.js",
   "repository": {
     "type": "git",
-    "url": "https://github.com/sindu12jun/table-dragger"
+    "url": "git+https://github.com/sindu12jun/table-dragger.git"
   },
   "homepage": "https://sindu12jun.github.io/table-dragger",
   "directories": {
-    "src": "src/"
+    "doc": "docs",
+    "test": "test"
   },
   "files": [
     "LICENSE",
@@ -81,6 +82,8 @@
     "webpack-hot-middleware": "^2.12.2",
     "webpack-merge": "^0.14.1"
   },
-  "bugs": "https://github.com/sindu12jun/table-dragger/issues",
+  "bugs": {
+    "url": "https://github.com/sindu12jun/table-dragger/issues"
+  },
   "license": "MIT"
 }
