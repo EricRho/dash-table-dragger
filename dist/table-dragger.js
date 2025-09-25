@@ -60,9 +60,7 @@ return /******/ (function(modules) { // webpackBootstrap
 	  value: true
 	});
 	
-	__webpack_require__(1);
-	
-	var _drag = __webpack_require__(5);
+	var _drag = __webpack_require__(1);
 	
 	var _drag2 = _interopRequireDefault(_drag);
 	
@@ -77,393 +75,45 @@ return /******/ (function(modules) { // webpackBootstrap
 /* 1 */
 /***/ (function(module, exports, __webpack_require__) {
 
-	// style-loader: Adds some css to the DOM by adding a <style> tag
-	
-	// load the styles
-	var content = __webpack_require__(2);
-	if(typeof content === 'string') content = [[module.id, content, '']];
-	// add the styles to the DOM
-	var update = __webpack_require__(4)(content, {});
-	if(content.locals) module.exports = content.locals;
-	// Hot Module Replacement
-	if(false) {
-		// When the styles change, update the <style> tags
-		if(!content.locals) {
-			module.hot.accept("!!../node_modules/css-loader/index.js!./main.css", function() {
-				var newContent = require("!!../node_modules/css-loader/index.js!./main.css");
-				if(typeof newContent === 'string') newContent = [[module.id, newContent, '']];
-				update(newContent);
-			});
-		}
-		// When the module is disposed, remove the <style> tags
-		module.hot.dispose(function() { update(); });
-	}
-
-/***/ }),
-/* 2 */
-/***/ (function(module, exports, __webpack_require__) {
-
-	exports = module.exports = __webpack_require__(3)();
-	// imports
-	
-	
-	// module
-	exports.push([module.id, ".sindu_dragger {\n  list-style: none;\n  margin: 0;\n  padding: 0;\n  overflow: hidden;\n  box-sizing: border-box;\n}\n\n.sindu_handle {\n  cursor: move;\n}\n\n.sindu_dragger li {\n  margin: 0;\n  padding: 0;\n  list-style: none;\n  text-align: inherit;\n}\n\n.sindu_dragger li table, .sindu_dragger tr, .sindu_dragger th, .sindu_dragger td {\n  box-sizing: border-box;\n}\n\n.gu-mirror {\n  list-style: none;\n}\n\n.sindu_dragger.sindu_column li {\n  float: left;\n}\n\n.sindu_dragging .sindu_origin_table {\n  visibility: hidden;\n}\n\n.gu-mirror {\n  position: fixed !important;\n  margin: 0 !important;\n  z-index: 9999 !important;\n  opacity: 0.8;\n}\n\n.gu-mirror li {\n  margin: 0;\n  padding: 0;\n  list-style: none;\n  text-align: inherit;\n}\n\n.gu-mirror li table, .gu-mirror tr, .gu-mirror th, .gu-mirror td {\n  box-sizing: border-box;\n}\n\n.gu-hide {\n  display: none !important;\n}\n\n.gu-unselectable {\n  -webkit-user-select: none !important;\n  -moz-user-select: none !important;\n  -ms-user-select: none !important;\n  user-select: none !important;\n}\n\n.gu-transit {\n  opacity: 0.5;\n}\n", ""]);
-	
-	// exports
-
-
-/***/ }),
-/* 3 */
-/***/ (function(module, exports) {
-
-	/*
-		MIT License http://www.opensource.org/licenses/mit-license.php
-		Author Tobias Koppers @sokra
-	*/
-	// css base code, injected by the css-loader
-	module.exports = function() {
-		var list = [];
-	
-		// return the list of modules as css string
-		list.toString = function toString() {
-			var result = [];
-			for(var i = 0; i < this.length; i++) {
-				var item = this[i];
-				if(item[2]) {
-					result.push("@media " + item[2] + "{" + item[1] + "}");
-				} else {
-					result.push(item[1]);
-				}
-			}
-			return result.join("");
-		};
-	
-		// import a list of modules into the list
-		list.i = function(modules, mediaQuery) {
-			if(typeof modules === "string")
-				modules = [[null, modules, ""]];
-			var alreadyImportedModules = {};
-			for(var i = 0; i < this.length; i++) {
-				var id = this[i][0];
-				if(typeof id === "number")
-					alreadyImportedModules[id] = true;
-			}
-			for(i = 0; i < modules.length; i++) {
-				var item = modules[i];
-				// skip already imported module
-				// this implementation is not 100% perfect for weird media query combinations
-				//  when a module is imported multiple times with different media queries.
-				//  I hope this will never occur (Hey this way we have smaller bundles)
-				if(typeof item[0] !== "number" || !alreadyImportedModules[item[0]]) {
-					if(mediaQuery && !item[2]) {
-						item[2] = mediaQuery;
-					} else if(mediaQuery) {
-						item[2] = "(" + item[2] + ") and (" + mediaQuery + ")";
-					}
-					list.push(item);
-				}
-			}
-		};
-		return list;
-	};
-
-
-/***/ }),
-/* 4 */
-/***/ (function(module, exports, __webpack_require__) {
-
-	/*
-		MIT License http://www.opensource.org/licenses/mit-license.php
-		Author Tobias Koppers @sokra
-	*/
-	var stylesInDom = {},
-		memoize = function(fn) {
-			var memo;
-			return function () {
-				if (typeof memo === "undefined") memo = fn.apply(this, arguments);
-				return memo;
-			};
-		},
-		isOldIE = memoize(function() {
-			return /msie [6-9]\b/.test(self.navigator.userAgent.toLowerCase());
-		}),
-		getHeadElement = memoize(function () {
-			return document.head || document.getElementsByTagName("head")[0];
-		}),
-		singletonElement = null,
-		singletonCounter = 0,
-		styleElementsInsertedAtTop = [];
-	
-	module.exports = function(list, options) {
-		if(false) {
-			if(typeof document !== "object") throw new Error("The style-loader cannot be used in a non-browser environment");
-		}
-	
-		options = options || {};
-		// Force single-tag solution on IE6-9, which has a hard limit on the # of <style>
-		// tags it will allow on a page
-		if (typeof options.singleton === "undefined") options.singleton = isOldIE();
-	
-		// By default, add <style> tags to the bottom of <head>.
-		if (typeof options.insertAt === "undefined") options.insertAt = "bottom";
-	
-		var styles = listToStyles(list);
-		addStylesToDom(styles, options);
-	
-		return function update(newList) {
-			var mayRemove = [];
-			for(var i = 0; i < styles.length; i++) {
-				var item = styles[i];
-				var domStyle = stylesInDom[item.id];
-				domStyle.refs--;
-				mayRemove.push(domStyle);
-			}
-			if(newList) {
-				var newStyles = listToStyles(newList);
-				addStylesToDom(newStyles, options);
-			}
-			for(var i = 0; i < mayRemove.length; i++) {
-				var domStyle = mayRemove[i];
-				if(domStyle.refs === 0) {
-					for(var j = 0; j < domStyle.parts.length; j++)
-						domStyle.parts[j]();
-					delete stylesInDom[domStyle.id];
-				}
-			}
-		};
-	}
-	
-	function addStylesToDom(styles, options) {
-		for(var i = 0; i < styles.length; i++) {
-			var item = styles[i];
-			var domStyle = stylesInDom[item.id];
-			if(domStyle) {
-				domStyle.refs++;
-				for(var j = 0; j < domStyle.parts.length; j++) {
-					domStyle.parts[j](item.parts[j]);
-				}
-				for(; j < item.parts.length; j++) {
-					domStyle.parts.push(addStyle(item.parts[j], options));
-				}
-			} else {
-				var parts = [];
-				for(var j = 0; j < item.parts.length; j++) {
-					parts.push(addStyle(item.parts[j], options));
-				}
-				stylesInDom[item.id] = {id: item.id, refs: 1, parts: parts};
-			}
-		}
-	}
-	
-	function listToStyles(list) {
-		var styles = [];
-		var newStyles = {};
-		for(var i = 0; i < list.length; i++) {
-			var item = list[i];
-			var id = item[0];
-			var css = item[1];
-			var media = item[2];
-			var sourceMap = item[3];
-			var part = {css: css, media: media, sourceMap: sourceMap};
-			if(!newStyles[id])
-				styles.push(newStyles[id] = {id: id, parts: [part]});
-			else
-				newStyles[id].parts.push(part);
-		}
-		return styles;
-	}
-	
-	function insertStyleElement(options, styleElement) {
-		var head = getHeadElement();
-		var lastStyleElementInsertedAtTop = styleElementsInsertedAtTop[styleElementsInsertedAtTop.length - 1];
-		if (options.insertAt === "top") {
-			if(!lastStyleElementInsertedAtTop) {
-				head.insertBefore(styleElement, head.firstChild);
-			} else if(lastStyleElementInsertedAtTop.nextSibling) {
-				head.insertBefore(styleElement, lastStyleElementInsertedAtTop.nextSibling);
-			} else {
-				head.appendChild(styleElement);
-			}
-			styleElementsInsertedAtTop.push(styleElement);
-		} else if (options.insertAt === "bottom") {
-			head.appendChild(styleElement);
-		} else {
-			throw new Error("Invalid value for parameter 'insertAt'. Must be 'top' or 'bottom'.");
-		}
-	}
-	
-	function removeStyleElement(styleElement) {
-		styleElement.parentNode.removeChild(styleElement);
-		var idx = styleElementsInsertedAtTop.indexOf(styleElement);
-		if(idx >= 0) {
-			styleElementsInsertedAtTop.splice(idx, 1);
-		}
-	}
-	
-	function createStyleElement(options) {
-		var styleElement = document.createElement("style");
-		styleElement.type = "text/css";
-		insertStyleElement(options, styleElement);
-		return styleElement;
-	}
-	
-	function createLinkElement(options) {
-		var linkElement = document.createElement("link");
-		linkElement.rel = "stylesheet";
-		insertStyleElement(options, linkElement);
-		return linkElement;
-	}
-	
-	function addStyle(obj, options) {
-		var styleElement, update, remove;
-	
-		if (options.singleton) {
-			var styleIndex = singletonCounter++;
-			styleElement = singletonElement || (singletonElement = createStyleElement(options));
-			update = applyToSingletonTag.bind(null, styleElement, styleIndex, false);
-			remove = applyToSingletonTag.bind(null, styleElement, styleIndex, true);
-		} else if(obj.sourceMap &&
-			typeof URL === "function" &&
-			typeof URL.createObjectURL === "function" &&
-			typeof URL.revokeObjectURL === "function" &&
-			typeof Blob === "function" &&
-			typeof btoa === "function") {
-			styleElement = createLinkElement(options);
-			update = updateLink.bind(null, styleElement);
-			remove = function() {
-				removeStyleElement(styleElement);
-				if(styleElement.href)
-					URL.revokeObjectURL(styleElement.href);
-			};
-		} else {
-			styleElement = createStyleElement(options);
-			update = applyToTag.bind(null, styleElement);
-			remove = function() {
-				removeStyleElement(styleElement);
-			};
-		}
-	
-		update(obj);
-	
-		return function updateStyle(newObj) {
-			if(newObj) {
-				if(newObj.css === obj.css && newObj.media === obj.media && newObj.sourceMap === obj.sourceMap)
-					return;
-				update(obj = newObj);
-			} else {
-				remove();
-			}
-		};
-	}
-	
-	var replaceText = (function () {
-		var textStore = [];
-	
-		return function (index, replacement) {
-			textStore[index] = replacement;
-			return textStore.filter(Boolean).join('\n');
-		};
-	})();
-	
-	function applyToSingletonTag(styleElement, index, remove, obj) {
-		var css = remove ? "" : obj.css;
-	
-		if (styleElement.styleSheet) {
-			styleElement.styleSheet.cssText = replaceText(index, css);
-		} else {
-			var cssNode = document.createTextNode(css);
-			var childNodes = styleElement.childNodes;
-			if (childNodes[index]) styleElement.removeChild(childNodes[index]);
-			if (childNodes.length) {
-				styleElement.insertBefore(cssNode, childNodes[index]);
-			} else {
-				styleElement.appendChild(cssNode);
-			}
-		}
-	}
-	
-	function applyToTag(styleElement, obj) {
-		var css = obj.css;
-		var media = obj.media;
-	
-		if(media) {
-			styleElement.setAttribute("media", media)
-		}
-	
-		if(styleElement.styleSheet) {
-			styleElement.styleSheet.cssText = css;
-		} else {
-			while(styleElement.firstChild) {
-				styleElement.removeChild(styleElement.firstChild);
-			}
-			styleElement.appendChild(document.createTextNode(css));
-		}
-	}
-	
-	function updateLink(linkElement, obj) {
-		var css = obj.css;
-		var sourceMap = obj.sourceMap;
-	
-		if(sourceMap) {
-			// http://stackoverflow.com/a/26603875
-			css += "\n/*# sourceMappingURL=data:application/json;base64," + btoa(unescape(encodeURIComponent(JSON.stringify(sourceMap)))) + " */";
-		}
-	
-		var blob = new Blob([css], { type: "text/css" });
-	
-		var oldSrc = linkElement.href;
-	
-		linkElement.href = URL.createObjectURL(blob);
-	
-		if(oldSrc)
-			URL.revokeObjectURL(oldSrc);
-	}
-
-
-/***/ }),
-/* 5 */
-/***/ (function(module, exports, __webpack_require__) {
-
 	'use strict';
 	
 	Object.defineProperty(exports, "__esModule", {
 	  value: true
 	});
 	
-	var _typeof2 = __webpack_require__(6);
+	var _typeof2 = __webpack_require__(2);
 	
 	var _typeof3 = _interopRequireDefault(_typeof2);
 	
-	var _getIterator2 = __webpack_require__(73);
+	var _getIterator2 = __webpack_require__(69);
 	
 	var _getIterator3 = _interopRequireDefault(_getIterator2);
 	
-	var _from = __webpack_require__(78);
+	var _from = __webpack_require__(74);
 	
 	var _from2 = _interopRequireDefault(_from);
 	
-	var _assign = __webpack_require__(85);
+	var _assign = __webpack_require__(81);
 	
 	var _assign2 = _interopRequireDefault(_assign);
 	
-	var _classCallCheck2 = __webpack_require__(89);
+	var _classCallCheck2 = __webpack_require__(85);
 	
 	var _classCallCheck3 = _interopRequireDefault(_classCallCheck2);
 	
-	var _createClass2 = __webpack_require__(90);
+	var _createClass2 = __webpack_require__(86);
 	
 	var _createClass3 = _interopRequireDefault(_createClass2);
 	
-	var _draggableList = __webpack_require__(94);
+	var _draggableList = __webpack_require__(90);
 	
 	var _draggableList2 = _interopRequireDefault(_draggableList);
 	
-	var _classes = __webpack_require__(107);
+	var _classes = __webpack_require__(103);
 	
 	var _classes2 = _interopRequireDefault(_classes);
 	
-	var _util = __webpack_require__(108);
+	var _util = __webpack_require__(104);
 	
 	function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
 	
@@ -754,18 +404,18 @@ return /******/ (function(modules) { // webpackBootstrap
 	}
 
 /***/ }),
-/* 6 */
+/* 2 */
 /***/ (function(module, exports, __webpack_require__) {
 
 	"use strict";
 	
 	exports.__esModule = true;
 	
-	var _iterator = __webpack_require__(7);
+	var _iterator = __webpack_require__(3);
 	
 	var _iterator2 = _interopRequireDefault(_iterator);
 	
-	var _symbol = __webpack_require__(58);
+	var _symbol = __webpack_require__(54);
 	
 	var _symbol2 = _interopRequireDefault(_symbol);
 	
@@ -780,29 +430,29 @@ return /******/ (function(modules) { // webpackBootstrap
 	};
 
 /***/ }),
-/* 7 */
+/* 3 */
 /***/ (function(module, exports, __webpack_require__) {
 
-	module.exports = { "default": __webpack_require__(8), __esModule: true };
+	module.exports = { "default": __webpack_require__(4), __esModule: true };
 
 /***/ }),
-/* 8 */
+/* 4 */
 /***/ (function(module, exports, __webpack_require__) {
 
-	__webpack_require__(9);
-	__webpack_require__(53);
-	module.exports = __webpack_require__(57).f('iterator');
+	__webpack_require__(5);
+	__webpack_require__(49);
+	module.exports = __webpack_require__(53).f('iterator');
 
 
 /***/ }),
-/* 9 */
+/* 5 */
 /***/ (function(module, exports, __webpack_require__) {
 
 	'use strict';
-	var $at = __webpack_require__(10)(true);
+	var $at = __webpack_require__(6)(true);
 	
 	// 21.1.3.27 String.prototype[@@iterator]()
-	__webpack_require__(13)(String, 'String', function (iterated) {
+	__webpack_require__(9)(String, 'String', function (iterated) {
 	  this._t = String(iterated); // target
 	  this._i = 0;                // next index
 	// 21.1.5.2.1 %StringIteratorPrototype%.next()
@@ -818,11 +468,11 @@ return /******/ (function(modules) { // webpackBootstrap
 
 
 /***/ }),
-/* 10 */
+/* 6 */
 /***/ (function(module, exports, __webpack_require__) {
 
-	var toInteger = __webpack_require__(11);
-	var defined = __webpack_require__(12);
+	var toInteger = __webpack_require__(7);
+	var defined = __webpack_require__(8);
 	// true  -> String#at
 	// false -> String#codePointAt
 	module.exports = function (TO_STRING) {
@@ -841,7 +491,7 @@ return /******/ (function(modules) { // webpackBootstrap
 
 
 /***/ }),
-/* 11 */
+/* 7 */
 /***/ (function(module, exports) {
 
 	// 7.1.4 ToInteger
@@ -853,7 +503,7 @@ return /******/ (function(modules) { // webpackBootstrap
 
 
 /***/ }),
-/* 12 */
+/* 8 */
 /***/ (function(module, exports) {
 
 	// 7.2.1 RequireObjectCoercible(argument)
@@ -864,19 +514,19 @@ return /******/ (function(modules) { // webpackBootstrap
 
 
 /***/ }),
-/* 13 */
+/* 9 */
 /***/ (function(module, exports, __webpack_require__) {
 
 	'use strict';
-	var LIBRARY = __webpack_require__(14);
-	var $export = __webpack_require__(15);
-	var redefine = __webpack_require__(31);
-	var hide = __webpack_require__(20);
-	var Iterators = __webpack_require__(32);
-	var $iterCreate = __webpack_require__(33);
-	var setToStringTag = __webpack_require__(49);
-	var getPrototypeOf = __webpack_require__(51);
-	var ITERATOR = __webpack_require__(50)('iterator');
+	var LIBRARY = __webpack_require__(10);
+	var $export = __webpack_require__(11);
+	var redefine = __webpack_require__(27);
+	var hide = __webpack_require__(16);
+	var Iterators = __webpack_require__(28);
+	var $iterCreate = __webpack_require__(29);
+	var setToStringTag = __webpack_require__(45);
+	var getPrototypeOf = __webpack_require__(47);
+	var ITERATOR = __webpack_require__(46)('iterator');
 	var BUGGY = !([].keys && 'next' in [].keys()); // Safari has buggy iterators w/o `next`
 	var FF_ITERATOR = '@@iterator';
 	var KEYS = 'keys';
@@ -939,21 +589,21 @@ return /******/ (function(modules) { // webpackBootstrap
 
 
 /***/ }),
-/* 14 */
+/* 10 */
 /***/ (function(module, exports) {
 
 	module.exports = true;
 
 
 /***/ }),
-/* 15 */
+/* 11 */
 /***/ (function(module, exports, __webpack_require__) {
 
-	var global = __webpack_require__(16);
-	var core = __webpack_require__(17);
-	var ctx = __webpack_require__(18);
-	var hide = __webpack_require__(20);
-	var has = __webpack_require__(30);
+	var global = __webpack_require__(12);
+	var core = __webpack_require__(13);
+	var ctx = __webpack_require__(14);
+	var hide = __webpack_require__(16);
+	var has = __webpack_require__(26);
 	var PROTOTYPE = 'prototype';
 	
 	var $export = function (type, name, source) {
@@ -1014,7 +664,7 @@ return /******/ (function(modules) { // webpackBootstrap
 
 
 /***/ }),
-/* 16 */
+/* 12 */
 /***/ (function(module, exports) {
 
 	// https://github.com/zloirock/core-js/issues/86#issuecomment-115759028
@@ -1026,19 +676,19 @@ return /******/ (function(modules) { // webpackBootstrap
 
 
 /***/ }),
-/* 17 */
+/* 13 */
 /***/ (function(module, exports) {
 
-	var core = module.exports = { version: '2.6.5' };
+	var core = module.exports = { version: '2.6.12' };
 	if (typeof __e == 'number') __e = core; // eslint-disable-line no-undef
 
 
 /***/ }),
-/* 18 */
+/* 14 */
 /***/ (function(module, exports, __webpack_require__) {
 
 	// optional / simple context binding
-	var aFunction = __webpack_require__(19);
+	var aFunction = __webpack_require__(15);
 	module.exports = function (fn, that, length) {
 	  aFunction(fn);
 	  if (that === undefined) return fn;
@@ -1060,7 +710,7 @@ return /******/ (function(modules) { // webpackBootstrap
 
 
 /***/ }),
-/* 19 */
+/* 15 */
 /***/ (function(module, exports) {
 
 	module.exports = function (it) {
@@ -1070,12 +720,12 @@ return /******/ (function(modules) { // webpackBootstrap
 
 
 /***/ }),
-/* 20 */
+/* 16 */
 /***/ (function(module, exports, __webpack_require__) {
 
-	var dP = __webpack_require__(21);
-	var createDesc = __webpack_require__(29);
-	module.exports = __webpack_require__(25) ? function (object, key, value) {
+	var dP = __webpack_require__(17);
+	var createDesc = __webpack_require__(25);
+	module.exports = __webpack_require__(21) ? function (object, key, value) {
 	  return dP.f(object, key, createDesc(1, value));
 	} : function (object, key, value) {
 	  object[key] = value;
@@ -1084,15 +734,15 @@ return /******/ (function(modules) { // webpackBootstrap
 
 
 /***/ }),
-/* 21 */
+/* 17 */
 /***/ (function(module, exports, __webpack_require__) {
 
-	var anObject = __webpack_require__(22);
-	var IE8_DOM_DEFINE = __webpack_require__(24);
-	var toPrimitive = __webpack_require__(28);
+	var anObject = __webpack_require__(18);
+	var IE8_DOM_DEFINE = __webpack_require__(20);
+	var toPrimitive = __webpack_require__(24);
 	var dP = Object.defineProperty;
 	
-	exports.f = __webpack_require__(25) ? Object.defineProperty : function defineProperty(O, P, Attributes) {
+	exports.f = __webpack_require__(21) ? Object.defineProperty : function defineProperty(O, P, Attributes) {
 	  anObject(O);
 	  P = toPrimitive(P, true);
 	  anObject(Attributes);
@@ -1106,10 +756,10 @@ return /******/ (function(modules) { // webpackBootstrap
 
 
 /***/ }),
-/* 22 */
+/* 18 */
 /***/ (function(module, exports, __webpack_require__) {
 
-	var isObject = __webpack_require__(23);
+	var isObject = __webpack_require__(19);
 	module.exports = function (it) {
 	  if (!isObject(it)) throw TypeError(it + ' is not an object!');
 	  return it;
@@ -1117,7 +767,7 @@ return /******/ (function(modules) { // webpackBootstrap
 
 
 /***/ }),
-/* 23 */
+/* 19 */
 /***/ (function(module, exports) {
 
 	module.exports = function (it) {
@@ -1126,26 +776,26 @@ return /******/ (function(modules) { // webpackBootstrap
 
 
 /***/ }),
-/* 24 */
+/* 20 */
 /***/ (function(module, exports, __webpack_require__) {
 
-	module.exports = !__webpack_require__(25) && !__webpack_require__(26)(function () {
-	  return Object.defineProperty(__webpack_require__(27)('div'), 'a', { get: function () { return 7; } }).a != 7;
+	module.exports = !__webpack_require__(21) && !__webpack_require__(22)(function () {
+	  return Object.defineProperty(__webpack_require__(23)('div'), 'a', { get: function () { return 7; } }).a != 7;
 	});
 
 
 /***/ }),
-/* 25 */
+/* 21 */
 /***/ (function(module, exports, __webpack_require__) {
 
 	// Thank's IE8 for his funny defineProperty
-	module.exports = !__webpack_require__(26)(function () {
+	module.exports = !__webpack_require__(22)(function () {
 	  return Object.defineProperty({}, 'a', { get: function () { return 7; } }).a != 7;
 	});
 
 
 /***/ }),
-/* 26 */
+/* 22 */
 /***/ (function(module, exports) {
 
 	module.exports = function (exec) {
@@ -1158,11 +808,11 @@ return /******/ (function(modules) { // webpackBootstrap
 
 
 /***/ }),
-/* 27 */
+/* 23 */
 /***/ (function(module, exports, __webpack_require__) {
 
-	var isObject = __webpack_require__(23);
-	var document = __webpack_require__(16).document;
+	var isObject = __webpack_require__(19);
+	var document = __webpack_require__(12).document;
 	// typeof document.createElement is 'object' in old IE
 	var is = isObject(document) && isObject(document.createElement);
 	module.exports = function (it) {
@@ -1171,11 +821,11 @@ return /******/ (function(modules) { // webpackBootstrap
 
 
 /***/ }),
-/* 28 */
+/* 24 */
 /***/ (function(module, exports, __webpack_require__) {
 
 	// 7.1.1 ToPrimitive(input [, PreferredType])
-	var isObject = __webpack_require__(23);
+	var isObject = __webpack_require__(19);
 	// instead of the ES6 spec version, we didn't implement @@toPrimitive case
 	// and the second argument - flag - preferred type is a string
 	module.exports = function (it, S) {
@@ -1189,7 +839,7 @@ return /******/ (function(modules) { // webpackBootstrap
 
 
 /***/ }),
-/* 29 */
+/* 25 */
 /***/ (function(module, exports) {
 
 	module.exports = function (bitmap, value) {
@@ -1203,7 +853,7 @@ return /******/ (function(modules) { // webpackBootstrap
 
 
 /***/ }),
-/* 30 */
+/* 26 */
 /***/ (function(module, exports) {
 
 	var hasOwnProperty = {}.hasOwnProperty;
@@ -1213,31 +863,31 @@ return /******/ (function(modules) { // webpackBootstrap
 
 
 /***/ }),
-/* 31 */
+/* 27 */
 /***/ (function(module, exports, __webpack_require__) {
 
-	module.exports = __webpack_require__(20);
+	module.exports = __webpack_require__(16);
 
 
 /***/ }),
-/* 32 */
+/* 28 */
 /***/ (function(module, exports) {
 
 	module.exports = {};
 
 
 /***/ }),
-/* 33 */
+/* 29 */
 /***/ (function(module, exports, __webpack_require__) {
 
 	'use strict';
-	var create = __webpack_require__(34);
-	var descriptor = __webpack_require__(29);
-	var setToStringTag = __webpack_require__(49);
+	var create = __webpack_require__(30);
+	var descriptor = __webpack_require__(25);
+	var setToStringTag = __webpack_require__(45);
 	var IteratorPrototype = {};
 	
 	// 25.1.2.1.1 %IteratorPrototype%[@@iterator]()
-	__webpack_require__(20)(IteratorPrototype, __webpack_require__(50)('iterator'), function () { return this; });
+	__webpack_require__(16)(IteratorPrototype, __webpack_require__(46)('iterator'), function () { return this; });
 	
 	module.exports = function (Constructor, NAME, next) {
 	  Constructor.prototype = create(IteratorPrototype, { next: descriptor(1, next) });
@@ -1246,27 +896,27 @@ return /******/ (function(modules) { // webpackBootstrap
 
 
 /***/ }),
-/* 34 */
+/* 30 */
 /***/ (function(module, exports, __webpack_require__) {
 
 	// 19.1.2.2 / 15.2.3.5 Object.create(O [, Properties])
-	var anObject = __webpack_require__(22);
-	var dPs = __webpack_require__(35);
-	var enumBugKeys = __webpack_require__(47);
-	var IE_PROTO = __webpack_require__(44)('IE_PROTO');
+	var anObject = __webpack_require__(18);
+	var dPs = __webpack_require__(31);
+	var enumBugKeys = __webpack_require__(43);
+	var IE_PROTO = __webpack_require__(40)('IE_PROTO');
 	var Empty = function () { /* empty */ };
 	var PROTOTYPE = 'prototype';
 	
 	// Create object with fake `null` prototype: use iframe Object with cleared prototype
 	var createDict = function () {
 	  // Thrash, waste and sodomy: IE GC bug
-	  var iframe = __webpack_require__(27)('iframe');
+	  var iframe = __webpack_require__(23)('iframe');
 	  var i = enumBugKeys.length;
 	  var lt = '<';
 	  var gt = '>';
 	  var iframeDocument;
 	  iframe.style.display = 'none';
-	  __webpack_require__(48).appendChild(iframe);
+	  __webpack_require__(44).appendChild(iframe);
 	  iframe.src = 'javascript:'; // eslint-disable-line no-script-url
 	  // createDict = iframe.contentWindow.Object;
 	  // html.removeChild(iframe);
@@ -1293,14 +943,14 @@ return /******/ (function(modules) { // webpackBootstrap
 
 
 /***/ }),
-/* 35 */
+/* 31 */
 /***/ (function(module, exports, __webpack_require__) {
 
-	var dP = __webpack_require__(21);
-	var anObject = __webpack_require__(22);
-	var getKeys = __webpack_require__(36);
+	var dP = __webpack_require__(17);
+	var anObject = __webpack_require__(18);
+	var getKeys = __webpack_require__(32);
 	
-	module.exports = __webpack_require__(25) ? Object.defineProperties : function defineProperties(O, Properties) {
+	module.exports = __webpack_require__(21) ? Object.defineProperties : function defineProperties(O, Properties) {
 	  anObject(O);
 	  var keys = getKeys(Properties);
 	  var length = keys.length;
@@ -1312,12 +962,12 @@ return /******/ (function(modules) { // webpackBootstrap
 
 
 /***/ }),
-/* 36 */
+/* 32 */
 /***/ (function(module, exports, __webpack_require__) {
 
 	// 19.1.2.14 / 15.2.3.14 Object.keys(O)
-	var $keys = __webpack_require__(37);
-	var enumBugKeys = __webpack_require__(47);
+	var $keys = __webpack_require__(33);
+	var enumBugKeys = __webpack_require__(43);
 	
 	module.exports = Object.keys || function keys(O) {
 	  return $keys(O, enumBugKeys);
@@ -1325,13 +975,13 @@ return /******/ (function(modules) { // webpackBootstrap
 
 
 /***/ }),
-/* 37 */
+/* 33 */
 /***/ (function(module, exports, __webpack_require__) {
 
-	var has = __webpack_require__(30);
-	var toIObject = __webpack_require__(38);
-	var arrayIndexOf = __webpack_require__(41)(false);
-	var IE_PROTO = __webpack_require__(44)('IE_PROTO');
+	var has = __webpack_require__(26);
+	var toIObject = __webpack_require__(34);
+	var arrayIndexOf = __webpack_require__(37)(false);
+	var IE_PROTO = __webpack_require__(40)('IE_PROTO');
 	
 	module.exports = function (object, names) {
 	  var O = toIObject(object);
@@ -1348,23 +998,23 @@ return /******/ (function(modules) { // webpackBootstrap
 
 
 /***/ }),
-/* 38 */
+/* 34 */
 /***/ (function(module, exports, __webpack_require__) {
 
 	// to indexed object, toObject with fallback for non-array-like ES3 strings
-	var IObject = __webpack_require__(39);
-	var defined = __webpack_require__(12);
+	var IObject = __webpack_require__(35);
+	var defined = __webpack_require__(8);
 	module.exports = function (it) {
 	  return IObject(defined(it));
 	};
 
 
 /***/ }),
-/* 39 */
+/* 35 */
 /***/ (function(module, exports, __webpack_require__) {
 
 	// fallback for non-array-like ES3 and non-enumerable old V8 strings
-	var cof = __webpack_require__(40);
+	var cof = __webpack_require__(36);
 	// eslint-disable-next-line no-prototype-builtins
 	module.exports = Object('z').propertyIsEnumerable(0) ? Object : function (it) {
 	  return cof(it) == 'String' ? it.split('') : Object(it);
@@ -1372,7 +1022,7 @@ return /******/ (function(modules) { // webpackBootstrap
 
 
 /***/ }),
-/* 40 */
+/* 36 */
 /***/ (function(module, exports) {
 
 	var toString = {}.toString;
@@ -1383,14 +1033,14 @@ return /******/ (function(modules) { // webpackBootstrap
 
 
 /***/ }),
-/* 41 */
+/* 37 */
 /***/ (function(module, exports, __webpack_require__) {
 
 	// false -> Array#indexOf
 	// true  -> Array#includes
-	var toIObject = __webpack_require__(38);
-	var toLength = __webpack_require__(42);
-	var toAbsoluteIndex = __webpack_require__(43);
+	var toIObject = __webpack_require__(34);
+	var toLength = __webpack_require__(38);
+	var toAbsoluteIndex = __webpack_require__(39);
 	module.exports = function (IS_INCLUDES) {
 	  return function ($this, el, fromIndex) {
 	    var O = toIObject($this);
@@ -1412,11 +1062,11 @@ return /******/ (function(modules) { // webpackBootstrap
 
 
 /***/ }),
-/* 42 */
+/* 38 */
 /***/ (function(module, exports, __webpack_require__) {
 
 	// 7.1.15 ToLength
-	var toInteger = __webpack_require__(11);
+	var toInteger = __webpack_require__(7);
 	var min = Math.min;
 	module.exports = function (it) {
 	  return it > 0 ? min(toInteger(it), 0x1fffffffffffff) : 0; // pow(2, 53) - 1 == 9007199254740991
@@ -1424,10 +1074,10 @@ return /******/ (function(modules) { // webpackBootstrap
 
 
 /***/ }),
-/* 43 */
+/* 39 */
 /***/ (function(module, exports, __webpack_require__) {
 
-	var toInteger = __webpack_require__(11);
+	var toInteger = __webpack_require__(7);
 	var max = Math.max;
 	var min = Math.min;
 	module.exports = function (index, length) {
@@ -1437,22 +1087,22 @@ return /******/ (function(modules) { // webpackBootstrap
 
 
 /***/ }),
-/* 44 */
+/* 40 */
 /***/ (function(module, exports, __webpack_require__) {
 
-	var shared = __webpack_require__(45)('keys');
-	var uid = __webpack_require__(46);
+	var shared = __webpack_require__(41)('keys');
+	var uid = __webpack_require__(42);
 	module.exports = function (key) {
 	  return shared[key] || (shared[key] = uid(key));
 	};
 
 
 /***/ }),
-/* 45 */
+/* 41 */
 /***/ (function(module, exports, __webpack_require__) {
 
-	var core = __webpack_require__(17);
-	var global = __webpack_require__(16);
+	var core = __webpack_require__(13);
+	var global = __webpack_require__(12);
 	var SHARED = '__core-js_shared__';
 	var store = global[SHARED] || (global[SHARED] = {});
 	
@@ -1460,13 +1110,13 @@ return /******/ (function(modules) { // webpackBootstrap
 	  return store[key] || (store[key] = value !== undefined ? value : {});
 	})('versions', []).push({
 	  version: core.version,
-	  mode: __webpack_require__(14) ? 'pure' : 'global',
-	  copyright: '© 2019 Denis Pushkarev (zloirock.ru)'
+	  mode: __webpack_require__(10) ? 'pure' : 'global',
+	  copyright: '© 2020 Denis Pushkarev (zloirock.ru)'
 	});
 
 
 /***/ }),
-/* 46 */
+/* 42 */
 /***/ (function(module, exports) {
 
 	var id = 0;
@@ -1477,7 +1127,7 @@ return /******/ (function(modules) { // webpackBootstrap
 
 
 /***/ }),
-/* 47 */
+/* 43 */
 /***/ (function(module, exports) {
 
 	// IE 8- don't enum bug keys
@@ -1487,20 +1137,20 @@ return /******/ (function(modules) { // webpackBootstrap
 
 
 /***/ }),
-/* 48 */
+/* 44 */
 /***/ (function(module, exports, __webpack_require__) {
 
-	var document = __webpack_require__(16).document;
+	var document = __webpack_require__(12).document;
 	module.exports = document && document.documentElement;
 
 
 /***/ }),
-/* 49 */
+/* 45 */
 /***/ (function(module, exports, __webpack_require__) {
 
-	var def = __webpack_require__(21).f;
-	var has = __webpack_require__(30);
-	var TAG = __webpack_require__(50)('toStringTag');
+	var def = __webpack_require__(17).f;
+	var has = __webpack_require__(26);
+	var TAG = __webpack_require__(46)('toStringTag');
 	
 	module.exports = function (it, tag, stat) {
 	  if (it && !has(it = stat ? it : it.prototype, TAG)) def(it, TAG, { configurable: true, value: tag });
@@ -1508,12 +1158,12 @@ return /******/ (function(modules) { // webpackBootstrap
 
 
 /***/ }),
-/* 50 */
+/* 46 */
 /***/ (function(module, exports, __webpack_require__) {
 
-	var store = __webpack_require__(45)('wks');
-	var uid = __webpack_require__(46);
-	var Symbol = __webpack_require__(16).Symbol;
+	var store = __webpack_require__(41)('wks');
+	var uid = __webpack_require__(42);
+	var Symbol = __webpack_require__(12).Symbol;
 	var USE_SYMBOL = typeof Symbol == 'function';
 	
 	var $exports = module.exports = function (name) {
@@ -1525,13 +1175,13 @@ return /******/ (function(modules) { // webpackBootstrap
 
 
 /***/ }),
-/* 51 */
+/* 47 */
 /***/ (function(module, exports, __webpack_require__) {
 
 	// 19.1.2.9 / 15.2.3.2 Object.getPrototypeOf(O)
-	var has = __webpack_require__(30);
-	var toObject = __webpack_require__(52);
-	var IE_PROTO = __webpack_require__(44)('IE_PROTO');
+	var has = __webpack_require__(26);
+	var toObject = __webpack_require__(48);
+	var IE_PROTO = __webpack_require__(40)('IE_PROTO');
 	var ObjectProto = Object.prototype;
 	
 	module.exports = Object.getPrototypeOf || function (O) {
@@ -1544,25 +1194,25 @@ return /******/ (function(modules) { // webpackBootstrap
 
 
 /***/ }),
-/* 52 */
+/* 48 */
 /***/ (function(module, exports, __webpack_require__) {
 
 	// 7.1.13 ToObject(argument)
-	var defined = __webpack_require__(12);
+	var defined = __webpack_require__(8);
 	module.exports = function (it) {
 	  return Object(defined(it));
 	};
 
 
 /***/ }),
-/* 53 */
+/* 49 */
 /***/ (function(module, exports, __webpack_require__) {
 
-	__webpack_require__(54);
-	var global = __webpack_require__(16);
-	var hide = __webpack_require__(20);
-	var Iterators = __webpack_require__(32);
-	var TO_STRING_TAG = __webpack_require__(50)('toStringTag');
+	__webpack_require__(50);
+	var global = __webpack_require__(12);
+	var hide = __webpack_require__(16);
+	var Iterators = __webpack_require__(28);
+	var TO_STRING_TAG = __webpack_require__(46)('toStringTag');
 	
 	var DOMIterables = ('CSSRuleList,CSSStyleDeclaration,CSSValueList,ClientRectList,DOMRectList,DOMStringList,' +
 	  'DOMTokenList,DataTransferItemList,FileList,HTMLAllCollection,HTMLCollection,HTMLFormElement,HTMLSelectElement,' +
@@ -1580,20 +1230,20 @@ return /******/ (function(modules) { // webpackBootstrap
 
 
 /***/ }),
-/* 54 */
+/* 50 */
 /***/ (function(module, exports, __webpack_require__) {
 
 	'use strict';
-	var addToUnscopables = __webpack_require__(55);
-	var step = __webpack_require__(56);
-	var Iterators = __webpack_require__(32);
-	var toIObject = __webpack_require__(38);
+	var addToUnscopables = __webpack_require__(51);
+	var step = __webpack_require__(52);
+	var Iterators = __webpack_require__(28);
+	var toIObject = __webpack_require__(34);
 	
 	// 22.1.3.4 Array.prototype.entries()
 	// 22.1.3.13 Array.prototype.keys()
 	// 22.1.3.29 Array.prototype.values()
 	// 22.1.3.30 Array.prototype[@@iterator]()
-	module.exports = __webpack_require__(13)(Array, 'Array', function (iterated, kind) {
+	module.exports = __webpack_require__(9)(Array, 'Array', function (iterated, kind) {
 	  this._t = toIObject(iterated); // target
 	  this._i = 0;                   // next index
 	  this._k = kind;                // kind
@@ -1620,14 +1270,14 @@ return /******/ (function(modules) { // webpackBootstrap
 
 
 /***/ }),
-/* 55 */
+/* 51 */
 /***/ (function(module, exports) {
 
 	module.exports = function () { /* empty */ };
 
 
 /***/ }),
-/* 56 */
+/* 52 */
 /***/ (function(module, exports) {
 
 	module.exports = function (done, value) {
@@ -1636,60 +1286,62 @@ return /******/ (function(modules) { // webpackBootstrap
 
 
 /***/ }),
-/* 57 */
+/* 53 */
 /***/ (function(module, exports, __webpack_require__) {
 
-	exports.f = __webpack_require__(50);
+	exports.f = __webpack_require__(46);
 
 
 /***/ }),
-/* 58 */
+/* 54 */
 /***/ (function(module, exports, __webpack_require__) {
 
-	module.exports = { "default": __webpack_require__(59), __esModule: true };
+	module.exports = { "default": __webpack_require__(55), __esModule: true };
 
 /***/ }),
-/* 59 */
+/* 55 */
 /***/ (function(module, exports, __webpack_require__) {
 
-	__webpack_require__(60);
-	__webpack_require__(70);
-	__webpack_require__(71);
-	__webpack_require__(72);
-	module.exports = __webpack_require__(17).Symbol;
+	__webpack_require__(56);
+	__webpack_require__(66);
+	__webpack_require__(67);
+	__webpack_require__(68);
+	module.exports = __webpack_require__(13).Symbol;
 
 
 /***/ }),
-/* 60 */
+/* 56 */
 /***/ (function(module, exports, __webpack_require__) {
 
 	'use strict';
 	// ECMAScript 6 symbols shim
-	var global = __webpack_require__(16);
-	var has = __webpack_require__(30);
-	var DESCRIPTORS = __webpack_require__(25);
-	var $export = __webpack_require__(15);
-	var redefine = __webpack_require__(31);
-	var META = __webpack_require__(61).KEY;
-	var $fails = __webpack_require__(26);
-	var shared = __webpack_require__(45);
-	var setToStringTag = __webpack_require__(49);
-	var uid = __webpack_require__(46);
-	var wks = __webpack_require__(50);
-	var wksExt = __webpack_require__(57);
-	var wksDefine = __webpack_require__(62);
-	var enumKeys = __webpack_require__(63);
-	var isArray = __webpack_require__(66);
-	var anObject = __webpack_require__(22);
-	var isObject = __webpack_require__(23);
-	var toIObject = __webpack_require__(38);
-	var toPrimitive = __webpack_require__(28);
-	var createDesc = __webpack_require__(29);
-	var _create = __webpack_require__(34);
-	var gOPNExt = __webpack_require__(67);
-	var $GOPD = __webpack_require__(69);
-	var $DP = __webpack_require__(21);
-	var $keys = __webpack_require__(36);
+	var global = __webpack_require__(12);
+	var has = __webpack_require__(26);
+	var DESCRIPTORS = __webpack_require__(21);
+	var $export = __webpack_require__(11);
+	var redefine = __webpack_require__(27);
+	var META = __webpack_require__(57).KEY;
+	var $fails = __webpack_require__(22);
+	var shared = __webpack_require__(41);
+	var setToStringTag = __webpack_require__(45);
+	var uid = __webpack_require__(42);
+	var wks = __webpack_require__(46);
+	var wksExt = __webpack_require__(53);
+	var wksDefine = __webpack_require__(58);
+	var enumKeys = __webpack_require__(59);
+	var isArray = __webpack_require__(62);
+	var anObject = __webpack_require__(18);
+	var isObject = __webpack_require__(19);
+	var toObject = __webpack_require__(48);
+	var toIObject = __webpack_require__(34);
+	var toPrimitive = __webpack_require__(24);
+	var createDesc = __webpack_require__(25);
+	var _create = __webpack_require__(30);
+	var gOPNExt = __webpack_require__(63);
+	var $GOPD = __webpack_require__(65);
+	var $GOPS = __webpack_require__(60);
+	var $DP = __webpack_require__(17);
+	var $keys = __webpack_require__(32);
 	var gOPD = $GOPD.f;
 	var dP = $DP.f;
 	var gOPN = gOPNExt.f;
@@ -1704,7 +1356,7 @@ return /******/ (function(modules) { // webpackBootstrap
 	var AllSymbols = shared('symbols');
 	var OPSymbols = shared('op-symbols');
 	var ObjectProto = Object[PROTOTYPE];
-	var USE_NATIVE = typeof $Symbol == 'function';
+	var USE_NATIVE = typeof $Symbol == 'function' && !!$GOPS.f;
 	var QObject = global.QObject;
 	// Don't use setters in Qt Script, https://github.com/zloirock/core-js/issues/173
 	var setter = !QObject || !QObject[PROTOTYPE] || !QObject[PROTOTYPE].findChild;
@@ -1812,11 +1464,11 @@ return /******/ (function(modules) { // webpackBootstrap
 	
 	  $GOPD.f = $getOwnPropertyDescriptor;
 	  $DP.f = $defineProperty;
-	  __webpack_require__(68).f = gOPNExt.f = $getOwnPropertyNames;
-	  __webpack_require__(65).f = $propertyIsEnumerable;
-	  __webpack_require__(64).f = $getOwnPropertySymbols;
+	  __webpack_require__(64).f = gOPNExt.f = $getOwnPropertyNames;
+	  __webpack_require__(61).f = $propertyIsEnumerable;
+	  $GOPS.f = $getOwnPropertySymbols;
 	
-	  if (DESCRIPTORS && !__webpack_require__(14)) {
+	  if (DESCRIPTORS && !__webpack_require__(10)) {
 	    redefine(ObjectProto, 'propertyIsEnumerable', $propertyIsEnumerable, true);
 	  }
 	
@@ -1865,6 +1517,16 @@ return /******/ (function(modules) { // webpackBootstrap
 	  getOwnPropertySymbols: $getOwnPropertySymbols
 	});
 	
+	// Chrome 38 and 39 `Object.getOwnPropertySymbols` fails on primitives
+	// https://bugs.chromium.org/p/v8/issues/detail?id=3443
+	var FAILS_ON_PRIMITIVES = $fails(function () { $GOPS.f(1); });
+	
+	$export($export.S + $export.F * FAILS_ON_PRIMITIVES, 'Object', {
+	  getOwnPropertySymbols: function getOwnPropertySymbols(it) {
+	    return $GOPS.f(toObject(it));
+	  }
+	});
+	
 	// 24.3.2 JSON.stringify(value [, replacer [, space]])
 	$JSON && $export($export.S + $export.F * (!USE_NATIVE || $fails(function () {
 	  var S = $Symbol();
@@ -1890,7 +1552,7 @@ return /******/ (function(modules) { // webpackBootstrap
 	});
 	
 	// 19.4.3.4 Symbol.prototype[@@toPrimitive](hint)
-	$Symbol[PROTOTYPE][TO_PRIMITIVE] || __webpack_require__(20)($Symbol[PROTOTYPE], TO_PRIMITIVE, $Symbol[PROTOTYPE].valueOf);
+	$Symbol[PROTOTYPE][TO_PRIMITIVE] || __webpack_require__(16)($Symbol[PROTOTYPE], TO_PRIMITIVE, $Symbol[PROTOTYPE].valueOf);
 	// 19.4.3.5 Symbol.prototype[@@toStringTag]
 	setToStringTag($Symbol, 'Symbol');
 	// 20.2.1.9 Math[@@toStringTag]
@@ -1900,18 +1562,18 @@ return /******/ (function(modules) { // webpackBootstrap
 
 
 /***/ }),
-/* 61 */
+/* 57 */
 /***/ (function(module, exports, __webpack_require__) {
 
-	var META = __webpack_require__(46)('meta');
-	var isObject = __webpack_require__(23);
-	var has = __webpack_require__(30);
-	var setDesc = __webpack_require__(21).f;
+	var META = __webpack_require__(42)('meta');
+	var isObject = __webpack_require__(19);
+	var has = __webpack_require__(26);
+	var setDesc = __webpack_require__(17).f;
 	var id = 0;
 	var isExtensible = Object.isExtensible || function () {
 	  return true;
 	};
-	var FREEZE = !__webpack_require__(26)(function () {
+	var FREEZE = !__webpack_require__(22)(function () {
 	  return isExtensible(Object.preventExtensions({}));
 	});
 	var setMeta = function (it) {
@@ -1959,14 +1621,14 @@ return /******/ (function(modules) { // webpackBootstrap
 
 
 /***/ }),
-/* 62 */
+/* 58 */
 /***/ (function(module, exports, __webpack_require__) {
 
-	var global = __webpack_require__(16);
-	var core = __webpack_require__(17);
-	var LIBRARY = __webpack_require__(14);
-	var wksExt = __webpack_require__(57);
-	var defineProperty = __webpack_require__(21).f;
+	var global = __webpack_require__(12);
+	var core = __webpack_require__(13);
+	var LIBRARY = __webpack_require__(10);
+	var wksExt = __webpack_require__(53);
+	var defineProperty = __webpack_require__(17).f;
 	module.exports = function (name) {
 	  var $Symbol = core.Symbol || (core.Symbol = LIBRARY ? {} : global.Symbol || {});
 	  if (name.charAt(0) != '_' && !(name in $Symbol)) defineProperty($Symbol, name, { value: wksExt.f(name) });
@@ -1974,13 +1636,13 @@ return /******/ (function(modules) { // webpackBootstrap
 
 
 /***/ }),
-/* 63 */
+/* 59 */
 /***/ (function(module, exports, __webpack_require__) {
 
 	// all enumerable object keys, includes symbols
-	var getKeys = __webpack_require__(36);
-	var gOPS = __webpack_require__(64);
-	var pIE = __webpack_require__(65);
+	var getKeys = __webpack_require__(32);
+	var gOPS = __webpack_require__(60);
+	var pIE = __webpack_require__(61);
 	module.exports = function (it) {
 	  var result = getKeys(it);
 	  var getSymbols = gOPS.f;
@@ -1995,37 +1657,37 @@ return /******/ (function(modules) { // webpackBootstrap
 
 
 /***/ }),
-/* 64 */
+/* 60 */
 /***/ (function(module, exports) {
 
 	exports.f = Object.getOwnPropertySymbols;
 
 
 /***/ }),
-/* 65 */
+/* 61 */
 /***/ (function(module, exports) {
 
 	exports.f = {}.propertyIsEnumerable;
 
 
 /***/ }),
-/* 66 */
+/* 62 */
 /***/ (function(module, exports, __webpack_require__) {
 
 	// 7.2.2 IsArray(argument)
-	var cof = __webpack_require__(40);
+	var cof = __webpack_require__(36);
 	module.exports = Array.isArray || function isArray(arg) {
 	  return cof(arg) == 'Array';
 	};
 
 
 /***/ }),
-/* 67 */
+/* 63 */
 /***/ (function(module, exports, __webpack_require__) {
 
 	// fallback for IE11 buggy Object.getOwnPropertyNames with iframe and window
-	var toIObject = __webpack_require__(38);
-	var gOPN = __webpack_require__(68).f;
+	var toIObject = __webpack_require__(34);
+	var gOPN = __webpack_require__(64).f;
 	var toString = {}.toString;
 	
 	var windowNames = typeof window == 'object' && window && Object.getOwnPropertyNames
@@ -2045,12 +1707,12 @@ return /******/ (function(modules) { // webpackBootstrap
 
 
 /***/ }),
-/* 68 */
+/* 64 */
 /***/ (function(module, exports, __webpack_require__) {
 
 	// 19.1.2.7 / 15.2.3.4 Object.getOwnPropertyNames(O)
-	var $keys = __webpack_require__(37);
-	var hiddenKeys = __webpack_require__(47).concat('length', 'prototype');
+	var $keys = __webpack_require__(33);
+	var hiddenKeys = __webpack_require__(43).concat('length', 'prototype');
 	
 	exports.f = Object.getOwnPropertyNames || function getOwnPropertyNames(O) {
 	  return $keys(O, hiddenKeys);
@@ -2058,18 +1720,18 @@ return /******/ (function(modules) { // webpackBootstrap
 
 
 /***/ }),
-/* 69 */
+/* 65 */
 /***/ (function(module, exports, __webpack_require__) {
 
-	var pIE = __webpack_require__(65);
-	var createDesc = __webpack_require__(29);
-	var toIObject = __webpack_require__(38);
-	var toPrimitive = __webpack_require__(28);
-	var has = __webpack_require__(30);
-	var IE8_DOM_DEFINE = __webpack_require__(24);
+	var pIE = __webpack_require__(61);
+	var createDesc = __webpack_require__(25);
+	var toIObject = __webpack_require__(34);
+	var toPrimitive = __webpack_require__(24);
+	var has = __webpack_require__(26);
+	var IE8_DOM_DEFINE = __webpack_require__(20);
 	var gOPD = Object.getOwnPropertyDescriptor;
 	
-	exports.f = __webpack_require__(25) ? gOPD : function getOwnPropertyDescriptor(O, P) {
+	exports.f = __webpack_require__(21) ? gOPD : function getOwnPropertyDescriptor(O, P) {
 	  O = toIObject(O);
 	  P = toPrimitive(P, true);
 	  if (IE8_DOM_DEFINE) try {
@@ -2080,47 +1742,47 @@ return /******/ (function(modules) { // webpackBootstrap
 
 
 /***/ }),
-/* 70 */
+/* 66 */
 /***/ (function(module, exports) {
 
+
+
+/***/ }),
+/* 67 */
+/***/ (function(module, exports, __webpack_require__) {
+
+	__webpack_require__(58)('asyncIterator');
+
+
+/***/ }),
+/* 68 */
+/***/ (function(module, exports, __webpack_require__) {
+
+	__webpack_require__(58)('observable');
+
+
+/***/ }),
+/* 69 */
+/***/ (function(module, exports, __webpack_require__) {
+
+	module.exports = { "default": __webpack_require__(70), __esModule: true };
+
+/***/ }),
+/* 70 */
+/***/ (function(module, exports, __webpack_require__) {
+
+	__webpack_require__(49);
+	__webpack_require__(5);
+	module.exports = __webpack_require__(71);
 
 
 /***/ }),
 /* 71 */
 /***/ (function(module, exports, __webpack_require__) {
 
-	__webpack_require__(62)('asyncIterator');
-
-
-/***/ }),
-/* 72 */
-/***/ (function(module, exports, __webpack_require__) {
-
-	__webpack_require__(62)('observable');
-
-
-/***/ }),
-/* 73 */
-/***/ (function(module, exports, __webpack_require__) {
-
-	module.exports = { "default": __webpack_require__(74), __esModule: true };
-
-/***/ }),
-/* 74 */
-/***/ (function(module, exports, __webpack_require__) {
-
-	__webpack_require__(53);
-	__webpack_require__(9);
-	module.exports = __webpack_require__(75);
-
-
-/***/ }),
-/* 75 */
-/***/ (function(module, exports, __webpack_require__) {
-
-	var anObject = __webpack_require__(22);
-	var get = __webpack_require__(76);
-	module.exports = __webpack_require__(17).getIterator = function (it) {
+	var anObject = __webpack_require__(18);
+	var get = __webpack_require__(72);
+	module.exports = __webpack_require__(13).getIterator = function (it) {
 	  var iterFn = get(it);
 	  if (typeof iterFn != 'function') throw TypeError(it + ' is not iterable!');
 	  return anObject(iterFn.call(it));
@@ -2128,13 +1790,13 @@ return /******/ (function(modules) { // webpackBootstrap
 
 
 /***/ }),
-/* 76 */
+/* 72 */
 /***/ (function(module, exports, __webpack_require__) {
 
-	var classof = __webpack_require__(77);
-	var ITERATOR = __webpack_require__(50)('iterator');
-	var Iterators = __webpack_require__(32);
-	module.exports = __webpack_require__(17).getIteratorMethod = function (it) {
+	var classof = __webpack_require__(73);
+	var ITERATOR = __webpack_require__(46)('iterator');
+	var Iterators = __webpack_require__(28);
+	module.exports = __webpack_require__(13).getIteratorMethod = function (it) {
 	  if (it != undefined) return it[ITERATOR]
 	    || it['@@iterator']
 	    || Iterators[classof(it)];
@@ -2142,12 +1804,12 @@ return /******/ (function(modules) { // webpackBootstrap
 
 
 /***/ }),
-/* 77 */
+/* 73 */
 /***/ (function(module, exports, __webpack_require__) {
 
 	// getting tag from 19.1.3.6 Object.prototype.toString()
-	var cof = __webpack_require__(40);
-	var TAG = __webpack_require__(50)('toStringTag');
+	var cof = __webpack_require__(36);
+	var TAG = __webpack_require__(46)('toStringTag');
 	// ES3 wrong here
 	var ARG = cof(function () { return arguments; }()) == 'Arguments';
 	
@@ -2171,35 +1833,35 @@ return /******/ (function(modules) { // webpackBootstrap
 
 
 /***/ }),
-/* 78 */
+/* 74 */
 /***/ (function(module, exports, __webpack_require__) {
 
-	module.exports = { "default": __webpack_require__(79), __esModule: true };
+	module.exports = { "default": __webpack_require__(75), __esModule: true };
 
 /***/ }),
-/* 79 */
+/* 75 */
 /***/ (function(module, exports, __webpack_require__) {
 
-	__webpack_require__(9);
-	__webpack_require__(80);
-	module.exports = __webpack_require__(17).Array.from;
+	__webpack_require__(5);
+	__webpack_require__(76);
+	module.exports = __webpack_require__(13).Array.from;
 
 
 /***/ }),
-/* 80 */
+/* 76 */
 /***/ (function(module, exports, __webpack_require__) {
 
 	'use strict';
-	var ctx = __webpack_require__(18);
-	var $export = __webpack_require__(15);
-	var toObject = __webpack_require__(52);
-	var call = __webpack_require__(81);
-	var isArrayIter = __webpack_require__(82);
-	var toLength = __webpack_require__(42);
-	var createProperty = __webpack_require__(83);
-	var getIterFn = __webpack_require__(76);
+	var ctx = __webpack_require__(14);
+	var $export = __webpack_require__(11);
+	var toObject = __webpack_require__(48);
+	var call = __webpack_require__(77);
+	var isArrayIter = __webpack_require__(78);
+	var toLength = __webpack_require__(38);
+	var createProperty = __webpack_require__(79);
+	var getIterFn = __webpack_require__(72);
 	
-	$export($export.S + $export.F * !__webpack_require__(84)(function (iter) { Array.from(iter); }), 'Array', {
+	$export($export.S + $export.F * !__webpack_require__(80)(function (iter) { Array.from(iter); }), 'Array', {
 	  // 22.1.2.1 Array.from(arrayLike, mapfn = undefined, thisArg = undefined)
 	  from: function from(arrayLike /* , mapfn = undefined, thisArg = undefined */) {
 	    var O = toObject(arrayLike);
@@ -2229,11 +1891,11 @@ return /******/ (function(modules) { // webpackBootstrap
 
 
 /***/ }),
-/* 81 */
+/* 77 */
 /***/ (function(module, exports, __webpack_require__) {
 
 	// call something on iterator step with safe closing on error
-	var anObject = __webpack_require__(22);
+	var anObject = __webpack_require__(18);
 	module.exports = function (iterator, fn, value, entries) {
 	  try {
 	    return entries ? fn(anObject(value)[0], value[1]) : fn(value);
@@ -2247,12 +1909,12 @@ return /******/ (function(modules) { // webpackBootstrap
 
 
 /***/ }),
-/* 82 */
+/* 78 */
 /***/ (function(module, exports, __webpack_require__) {
 
 	// check on default Array iterator
-	var Iterators = __webpack_require__(32);
-	var ITERATOR = __webpack_require__(50)('iterator');
+	var Iterators = __webpack_require__(28);
+	var ITERATOR = __webpack_require__(46)('iterator');
 	var ArrayProto = Array.prototype;
 	
 	module.exports = function (it) {
@@ -2261,12 +1923,12 @@ return /******/ (function(modules) { // webpackBootstrap
 
 
 /***/ }),
-/* 83 */
+/* 79 */
 /***/ (function(module, exports, __webpack_require__) {
 
 	'use strict';
-	var $defineProperty = __webpack_require__(21);
-	var createDesc = __webpack_require__(29);
+	var $defineProperty = __webpack_require__(17);
+	var createDesc = __webpack_require__(25);
 	
 	module.exports = function (object, index, value) {
 	  if (index in object) $defineProperty.f(object, index, createDesc(0, value));
@@ -2275,10 +1937,10 @@ return /******/ (function(modules) { // webpackBootstrap
 
 
 /***/ }),
-/* 84 */
+/* 80 */
 /***/ (function(module, exports, __webpack_require__) {
 
-	var ITERATOR = __webpack_require__(50)('iterator');
+	var ITERATOR = __webpack_require__(46)('iterator');
 	var SAFE_CLOSING = false;
 	
 	try {
@@ -2303,44 +1965,45 @@ return /******/ (function(modules) { // webpackBootstrap
 
 
 /***/ }),
-/* 85 */
+/* 81 */
 /***/ (function(module, exports, __webpack_require__) {
 
-	module.exports = { "default": __webpack_require__(86), __esModule: true };
+	module.exports = { "default": __webpack_require__(82), __esModule: true };
 
 /***/ }),
-/* 86 */
+/* 82 */
 /***/ (function(module, exports, __webpack_require__) {
 
-	__webpack_require__(87);
-	module.exports = __webpack_require__(17).Object.assign;
+	__webpack_require__(83);
+	module.exports = __webpack_require__(13).Object.assign;
 
 
 /***/ }),
-/* 87 */
+/* 83 */
 /***/ (function(module, exports, __webpack_require__) {
 
 	// 19.1.3.1 Object.assign(target, source)
-	var $export = __webpack_require__(15);
+	var $export = __webpack_require__(11);
 	
-	$export($export.S + $export.F, 'Object', { assign: __webpack_require__(88) });
+	$export($export.S + $export.F, 'Object', { assign: __webpack_require__(84) });
 
 
 /***/ }),
-/* 88 */
+/* 84 */
 /***/ (function(module, exports, __webpack_require__) {
 
 	'use strict';
 	// 19.1.2.1 Object.assign(target, source, ...)
-	var getKeys = __webpack_require__(36);
-	var gOPS = __webpack_require__(64);
-	var pIE = __webpack_require__(65);
-	var toObject = __webpack_require__(52);
-	var IObject = __webpack_require__(39);
+	var DESCRIPTORS = __webpack_require__(21);
+	var getKeys = __webpack_require__(32);
+	var gOPS = __webpack_require__(60);
+	var pIE = __webpack_require__(61);
+	var toObject = __webpack_require__(48);
+	var IObject = __webpack_require__(35);
 	var $assign = Object.assign;
 	
 	// should work with symbols and should have deterministic property order (V8 bug)
-	module.exports = !$assign || __webpack_require__(26)(function () {
+	module.exports = !$assign || __webpack_require__(22)(function () {
 	  var A = {};
 	  var B = {};
 	  // eslint-disable-next-line no-undef
@@ -2361,13 +2024,16 @@ return /******/ (function(modules) { // webpackBootstrap
 	    var length = keys.length;
 	    var j = 0;
 	    var key;
-	    while (length > j) if (isEnum.call(S, key = keys[j++])) T[key] = S[key];
+	    while (length > j) {
+	      key = keys[j++];
+	      if (!DESCRIPTORS || isEnum.call(S, key)) T[key] = S[key];
+	    }
 	  } return T;
 	} : $assign;
 
 
 /***/ }),
-/* 89 */
+/* 85 */
 /***/ (function(module, exports) {
 
 	"use strict";
@@ -2381,14 +2047,14 @@ return /******/ (function(modules) { // webpackBootstrap
 	};
 
 /***/ }),
-/* 90 */
+/* 86 */
 /***/ (function(module, exports, __webpack_require__) {
 
 	"use strict";
 	
 	exports.__esModule = true;
 	
-	var _defineProperty = __webpack_require__(91);
+	var _defineProperty = __webpack_require__(87);
 	
 	var _defineProperty2 = _interopRequireDefault(_defineProperty);
 	
@@ -2413,33 +2079,33 @@ return /******/ (function(modules) { // webpackBootstrap
 	}();
 
 /***/ }),
-/* 91 */
+/* 87 */
 /***/ (function(module, exports, __webpack_require__) {
 
-	module.exports = { "default": __webpack_require__(92), __esModule: true };
+	module.exports = { "default": __webpack_require__(88), __esModule: true };
 
 /***/ }),
-/* 92 */
+/* 88 */
 /***/ (function(module, exports, __webpack_require__) {
 
-	__webpack_require__(93);
-	var $Object = __webpack_require__(17).Object;
+	__webpack_require__(89);
+	var $Object = __webpack_require__(13).Object;
 	module.exports = function defineProperty(it, key, desc) {
 	  return $Object.defineProperty(it, key, desc);
 	};
 
 
 /***/ }),
-/* 93 */
+/* 89 */
 /***/ (function(module, exports, __webpack_require__) {
 
-	var $export = __webpack_require__(15);
+	var $export = __webpack_require__(11);
 	// 19.1.2.4 / 15.2.3.6 Object.defineProperty(O, P, Attributes)
-	$export($export.S + $export.F * !__webpack_require__(25), 'Object', { defineProperty: __webpack_require__(21).f });
+	$export($export.S + $export.F * !__webpack_require__(21), 'Object', { defineProperty: __webpack_require__(17).f });
 
 
 /***/ }),
-/* 94 */
+/* 90 */
 /***/ (function(module, exports, __webpack_require__) {
 
 	'use strict';
@@ -2448,27 +2114,27 @@ return /******/ (function(modules) { // webpackBootstrap
 	  value: true
 	});
 	
-	var _from = __webpack_require__(78);
+	var _from = __webpack_require__(74);
 	
 	var _from2 = _interopRequireDefault(_from);
 	
-	var _classCallCheck2 = __webpack_require__(89);
+	var _classCallCheck2 = __webpack_require__(85);
 	
 	var _classCallCheck3 = _interopRequireDefault(_classCallCheck2);
 	
-	var _createClass2 = __webpack_require__(90);
+	var _createClass2 = __webpack_require__(86);
 	
 	var _createClass3 = _interopRequireDefault(_createClass2);
 	
-	var _dragulaWithAnimation = __webpack_require__(95);
+	var _dragulaWithAnimation = __webpack_require__(91);
 	
 	var _dragulaWithAnimation2 = _interopRequireDefault(_dragulaWithAnimation);
 	
-	var _classes = __webpack_require__(107);
+	var _classes = __webpack_require__(103);
 	
 	var _classes2 = _interopRequireDefault(_classes);
 	
-	var _util = __webpack_require__(108);
+	var _util = __webpack_require__(104);
 	
 	function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
 	
@@ -2740,17 +2406,16 @@ return /******/ (function(modules) { // webpackBootstrap
 	}
 
 /***/ }),
-/* 95 */
+/* 91 */
 /***/ (function(module, exports, __webpack_require__) {
 
 	/* WEBPACK VAR INJECTION */(function(global) {'use strict';
 	
-	var emitter = __webpack_require__(96);
-	var crossvent = __webpack_require__(103);
-	var classes = __webpack_require__(106);
+	var emitter = __webpack_require__(92);
+	var crossvent = __webpack_require__(99);
+	var classes = __webpack_require__(102);
 	var doc = document;
 	var documentElement = doc.documentElement;
-	var oldCoord = 0;
 	
 	function dragula (initialContainers, options) {
 	  var len = arguments.length;
@@ -2773,49 +2438,18 @@ return /******/ (function(modules) { // webpackBootstrap
 	  var _grabbed; // holds mousedown context until first mousemove
 	
 	  var o = options || {};
-	  if (o.moves === void 0) {
-	    o.moves = always;
-	  }
-	  if (o.accepts === void 0) {
-	    o.accepts = always;
-	  }
-	  if (o.invalid === void 0) {
-	    o.invalid = invalidTarget;
-	  }
-	  if (o.containers === void 0) {
-	    o.containers = initialContainers || [];
-	  }
-	  if (o.isContainer === void 0) {
-	    o.isContainer = never;
-	  }
-	  if (o.copy === void 0) {
-	    o.copy = false;
-	  }
-	  if (o.copySortSource === void 0) {
-	    o.copySortSource = false;
-	  }
-	  if (o.revertOnSpill === void 0) {
-	    o.revertOnSpill = false;
-	  }
-	  if (o.removeOnSpill === void 0) {
-	    o.removeOnSpill = false;
-	  }
-	  if (o.direction === void 0) {
-	    o.direction = 'vertical';
-	  }
-	  if (o.ignoreInputTextSelection === void 0) {
-	    o.ignoreInputTextSelection = true;
-	  }
-	  if (o.mirrorContainer === void 0) {
-	    o.mirrorContainer = doc.body;
-	  }
-	  if (o.animation === void 0) {
-	    o.animation = false;
-	  }
-	  // 设置静态不动项目
-	  if (o.staticClass === void 0) {
-	    o.staticClass = '';
-	  }
+	  if (o.moves === void 0) { o.moves = always; }
+	  if (o.accepts === void 0) { o.accepts = always; }
+	  if (o.invalid === void 0) { o.invalid = invalidTarget; }
+	  if (o.containers === void 0) { o.containers = initialContainers || []; }
+	  if (o.isContainer === void 0) { o.isContainer = never; }
+	  if (o.copy === void 0) { o.copy = false; }
+	  if (o.copySortSource === void 0) { o.copySortSource = false; }
+	  if (o.revertOnSpill === void 0) { o.revertOnSpill = false; }
+	  if (o.removeOnSpill === void 0) { o.removeOnSpill = false; }
+	  if (o.direction === void 0) { o.direction = 'vertical'; }
+	  if (o.ignoreInputTextSelection === void 0) { o.ignoreInputTextSelection = true; }
+	  if (o.mirrorContainer === void 0) { o.mirrorContainer = doc.body; }
 	
 	  var drake = emitter({
 	    containers: o.containers,
@@ -2900,13 +2534,16 @@ return /******/ (function(modules) { // webpackBootstrap
 	      release({});
 	      return; // when text is selected on an input and then dragged, mouseup doesn't fire. this is our only hope
 	    }
-	    // truthy check fixes #239, equality fixes #207
-	    if (e.clientX !== void 0 && e.clientX === _moveX && e.clientY !== void 0 && e.clientY === _moveY) {
+	
+	    // truthy check fixes #239, equality fixes #207, fixes #501
+	    if ((e.clientX !== void 0 && Math.abs(e.clientX - _moveX) <= (o.slideFactorX || 0)) &&
+	      (e.clientY !== void 0 && Math.abs(e.clientY - _moveY) <= (o.slideFactorY || 0))) {
 	      return;
 	    }
+	
 	    if (o.ignoreInputTextSelection) {
-	      var clientX = getCoord('clientX', e);
-	      var clientY = getCoord('clientY', e);
+	      var clientX = getCoord('clientX', e) || 0;
+	      var clientY = getCoord('clientY', e) || 0;
 	      var elementBehindCursor = doc.elementFromPoint(clientX, clientY);
 	      if (isInput(elementBehindCursor)) {
 	        return;
@@ -2949,7 +2586,7 @@ return /******/ (function(modules) { // webpackBootstrap
 	    if (!source) {
 	      return;
 	    }
-	    if (o.invalid(item, handle) || (o.staticClass && item.classList.contains(o.staticClass))) {
+	    if (o.invalid(item, handle)) {
 	      return;
 	    }
 	
@@ -3014,8 +2651,8 @@ return /******/ (function(modules) { // webpackBootstrap
 	      return;
 	    }
 	    var item = _copy || _item;
-	    var clientX = getCoord('clientX', e);
-	    var clientY = getCoord('clientY', e);
+	    var clientX = getCoord('clientX', e) || 0;
+	    var clientY = getCoord('clientY', e) || 0;
 	    var elementBehindCursor = getElementBehindPoint(_mirror, clientX, clientY);
 	    var dropTarget = findDropTarget(elementBehindCursor, clientX, clientY);
 	    if (dropTarget && ((_copy && o.copySortSource) || (!_copy || dropTarget !== _source))) {
@@ -3131,15 +2768,14 @@ return /******/ (function(modules) { // webpackBootstrap
 	    }
 	  }
 	
-	
 	  function drag (e) {
 	    if (!_mirror) {
 	      return;
 	    }
 	    e.preventDefault();
 	
-	    var clientX = getCoord('clientX', e);
-	    var clientY = getCoord('clientY', e);
+	    var clientX = getCoord('clientX', e) || 0;
+	    var clientY = getCoord('clientY', e) || 0;
 	    var x = clientX - _offsetX;
 	    var y = clientY - _offsetY;
 	
@@ -3163,9 +2799,6 @@ return /******/ (function(modules) { // webpackBootstrap
 	      return;
 	    }
 	    var reference;
-	    // var mover, moverRect;
-	    // var previous, next, previousRect, nextRect, itemRect;
-	    // var currentPrevious, currentNext;
 	    var immediate = getImmediateChild(dropTarget, elementBehindCursor);
 	    if (immediate !== null) {
 	      reference = getReference(dropTarget, immediate, clientX, clientY);
@@ -3184,48 +2817,12 @@ return /******/ (function(modules) { // webpackBootstrap
 	      reference !== nextEl(item)
 	    ) {
 	      _currentSibling = reference;
-	
-	      var isBrother = item.parentElement === dropTarget;
-	      var shouldAnimate = isBrother && o.animation;
-	      var itemRect = item.getBoundingClientRect();
-	      var direct = o.direction;
-	      var mover;
-	      var nowCord = direct === 'horizontal' ? e.pageX : e.pageY;
-	      if (nowCord < oldCoord) {
-	        mover = reference; //upward or right
-	      } else {
-	        mover = reference ? (reference.previousElementSibling ? reference.previousElementSibling : reference) : dropTarget.lastElementChild;
-	      }
-	      oldCoord = nowCord;
-	      if (!mover) {
-	        return;
-	      }
-	      if (o.staticClass && mover.classList.contains(o.staticClass)) {
-	        return;
-	      }
-	      var moverRect = mover && mover.getBoundingClientRect();
 	      dropTarget.insertBefore(item, reference);
-	      if (shouldAnimate && mover && moverRect) {
-	        animate(moverRect, mover, o.animation);
-	        animate(itemRect, item, o.animation);
-	      }
 	      drake.emit('shadow', item, dropTarget, _source);
 	    }
-	    function moved (type) {
-	      drake.emit(type, item, _lastDropTarget, _source);
-	    }
-	
-	    function over () {
-	      if (changed) {
-	        moved('over');
-	      }
-	    }
-	
-	    function out () {
-	      if (_lastDropTarget) {
-	        moved('out');
-	      }
-	    }
+	    function moved (type) { drake.emit(type, item, _lastDropTarget, _source); }
+	    function over () { if (changed) { moved('over'); } }
+	    function out () { if (_lastDropTarget) { moved('out'); } }
 	  }
 	
 	  function spillOver (el) {
@@ -3233,9 +2830,7 @@ return /******/ (function(modules) { // webpackBootstrap
 	  }
 	
 	  function spillOut (el) {
-	    if (drake.dragging) {
-	      classes.add(el, 'gu-hide');
-	    }
+	    if (drake.dragging) { classes.add(el, 'gu-hide'); }
 	  }
 	
 	  function renderMirrorImage () {
@@ -3287,12 +2882,8 @@ return /******/ (function(modules) { // webpackBootstrap
 	      for (i = 0; i < len; i++) {
 	        el = dropTarget.children[i];
 	        rect = el.getBoundingClientRect();
-	        if (horizontal && (rect.left + rect.width / 2) > x) {
-	          return el;
-	        }
-	        if (!horizontal && (rect.top + rect.height / 2) > y) {
-	          return el;
-	        }
+	        if (horizontal && (rect.left + rect.width / 2) > x) { return el; }
+	        if (!horizontal && (rect.top + rect.height / 2) > y) { return el; }
 	      }
 	      return null;
 	    }
@@ -3342,15 +2933,9 @@ return /******/ (function(modules) { // webpackBootstrap
 	}
 	
 	function whichMouseButton (e) {
-	  if (e.touches !== void 0) {
-	    return e.touches.length;
-	  }
-	  if (e.which !== void 0 && e.which !== 0) {
-	    return e.which;
-	  } // see https://github.com/bevacqua/dragula/issues/261
-	  if (e.buttons !== void 0) {
-	    return e.buttons;
-	  }
+	  if (e.touches !== void 0) { return e.touches.length; }
+	  if (e.which !== void 0 && e.which !== 0) { return e.which; } // see https://github.com/bevacqua/dragula/issues/261
+	  if (e.buttons !== void 0) { return e.buttons; }
 	  var button = e.button;
 	  if (button !== void 0) { // see https://github.com/jquery/jquery/blob/99e8ff1baa7ae341e94bb89c3e84570c7c3ad9ea/src/event.js#L573-L575
 	    return button & 1 ? 1 : button & 2 ? 3 : (button & 4 ? 2 : 0);
@@ -3376,43 +2961,25 @@ return /******/ (function(modules) { // webpackBootstrap
 	}
 	
 	function getElementBehindPoint (point, x, y) {
-	  var p = point || {};
-	  var state = p.className;
+	  point = point || {};
+	  var state = point.className || '';
 	  var el;
-	  p.className += ' gu-hide';
+	  point.className += ' gu-hide';
 	  el = doc.elementFromPoint(x, y);
-	  p.className = state;
+	  point.className = state;
 	  return el;
 	}
 	
-	function never () {
-	  return false;
-	}
-	function always () {
-	  return true;
-	}
-	function getRectWidth (rect) {
-	  return rect.width || (rect.right - rect.left);
-	}
-	function getRectHeight (rect) {
-	  return rect.height || (rect.bottom - rect.top);
-	}
-	function getParent (el) {
-	  return el.parentNode === doc ? null : el.parentNode;
-	}
-	function isInput (el) {
-	  return el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.tagName === 'SELECT' || isEditable(el);
-	}
+	function never () { return false; }
+	function always () { return true; }
+	function getRectWidth (rect) { return rect.width || (rect.right - rect.left); }
+	function getRectHeight (rect) { return rect.height || (rect.bottom - rect.top); }
+	function getParent (el) { return el.parentNode === doc ? null : el.parentNode; }
+	function isInput (el) { return el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.tagName === 'SELECT' || isEditable(el); }
 	function isEditable (el) {
-	  if (!el) {
-	    return false;
-	  } // no parents were editable
-	  if (el.contentEditable === 'false') {
-	    return false;
-	  } // stop the lookup
-	  if (el.contentEditable === 'true') {
-	    return true;
-	  } // found a contentEditable element in the chain
+	  if (!el) { return false; } // no parents were editable
+	  if (el.contentEditable === 'false') { return false; } // stop the lookup
+	  if (el.contentEditable === 'true') { return true; } // found a contentEditable element in the chain
 	  return isEditable(getParent(el)); // contentEditable is set to 'inherit'
 	}
 	
@@ -3426,38 +2993,6 @@ return /******/ (function(modules) { // webpackBootstrap
 	    return sibling;
 	  }
 	}
-	
-	// function previousEl (el) {
-	//   return el.previousElementSibling || manually();
-	//   function manually () {
-	//     var sibling = el;
-	//     do {
-	//       sibling = sibling.previousSibling;
-	//     } while (sibling && sibling.nodeType !== 1);
-	//     return sibling;
-	//   }
-	// }
-	
-	function animate (prevRect, target, time) {
-	  if (time) {
-	    if (!prevRect || !target) {
-	      return;
-	    }
-	    var currentRect = target.getBoundingClientRect();
-	    target.style.transition = 'none';
-	    target.style.transform = 'translate3d(' + (prevRect.left - currentRect.left) + 'px,' + (prevRect.top - currentRect.top) + 'px,0)';
-	    target.offsetWidth; // repaint
-	    target.style.transition = 'all ' + time + 'ms';
-	    target.style.transform = 'translate3d(0,0,0)';
-	    clearTimeout(target.animated);
-	    target.animated = setTimeout(function () {
-	      target.style.transition = '';
-	      target.style.transform = '';
-	      target.animated = false;
-	    }, time);
-	  }
-	}
-	
 	
 	function getEventHost (e) {
 	  // on touchend event, we have to use `e.changedTouches`
@@ -3489,13 +3024,13 @@ return /******/ (function(modules) { // webpackBootstrap
 	/* WEBPACK VAR INJECTION */}.call(exports, (function() { return this; }())))
 
 /***/ }),
-/* 96 */
+/* 92 */
 /***/ (function(module, exports, __webpack_require__) {
 
 	'use strict';
 	
-	var atoa = __webpack_require__(97);
-	var debounce = __webpack_require__(98);
+	var atoa = __webpack_require__(93);
+	var debounce = __webpack_require__(94);
 	
 	module.exports = function emitter (thing, options) {
 	  var opts = options || {};
@@ -3549,19 +3084,19 @@ return /******/ (function(modules) { // webpackBootstrap
 
 
 /***/ }),
-/* 97 */
+/* 93 */
 /***/ (function(module, exports) {
 
 	module.exports = function atoa (a, n) { return Array.prototype.slice.call(a, n); }
 
 
 /***/ }),
-/* 98 */
+/* 94 */
 /***/ (function(module, exports, __webpack_require__) {
 
 	'use strict';
 	
-	var ticky = __webpack_require__(99);
+	var ticky = __webpack_require__(95);
 	
 	module.exports = function debounce (fn, args, ctx) {
 	  if (!fn) { return; }
@@ -3572,7 +3107,7 @@ return /******/ (function(modules) { // webpackBootstrap
 
 
 /***/ }),
-/* 99 */
+/* 95 */
 /***/ (function(module, exports, __webpack_require__) {
 
 	/* WEBPACK VAR INJECTION */(function(setImmediate) {var si = typeof setImmediate === 'function', tick;
@@ -3583,10 +3118,10 @@ return /******/ (function(modules) { // webpackBootstrap
 	}
 	
 	module.exports = tick;
-	/* WEBPACK VAR INJECTION */}.call(exports, __webpack_require__(100).setImmediate))
+	/* WEBPACK VAR INJECTION */}.call(exports, __webpack_require__(96).setImmediate))
 
 /***/ }),
-/* 100 */
+/* 96 */
 /***/ (function(module, exports, __webpack_require__) {
 
 	/* WEBPACK VAR INJECTION */(function(global) {var scope = (typeof global !== "undefined" && global) ||
@@ -3642,7 +3177,7 @@ return /******/ (function(modules) { // webpackBootstrap
 	};
 	
 	// setimmediate attaches itself to the global object
-	__webpack_require__(101);
+	__webpack_require__(97);
 	// On some exotic environments, it's not clear which object `setimmediate` was
 	// able to install onto.  Search each possibility in the same order as the
 	// `setimmediate` library.
@@ -3656,7 +3191,7 @@ return /******/ (function(modules) { // webpackBootstrap
 	/* WEBPACK VAR INJECTION */}.call(exports, (function() { return this; }())))
 
 /***/ }),
-/* 101 */
+/* 97 */
 /***/ (function(module, exports, __webpack_require__) {
 
 	/* WEBPACK VAR INJECTION */(function(global, process) {(function (global, undefined) {
@@ -3846,10 +3381,10 @@ return /******/ (function(modules) { // webpackBootstrap
 	    attachTo.clearImmediate = clearImmediate;
 	}(typeof self === "undefined" ? typeof global === "undefined" ? this : global : self));
 	
-	/* WEBPACK VAR INJECTION */}.call(exports, (function() { return this; }()), __webpack_require__(102)))
+	/* WEBPACK VAR INJECTION */}.call(exports, (function() { return this; }()), __webpack_require__(98)))
 
 /***/ }),
-/* 102 */
+/* 98 */
 /***/ (function(module, exports) {
 
 	// shim for using process in browser
@@ -4039,13 +3574,13 @@ return /******/ (function(modules) { // webpackBootstrap
 
 
 /***/ }),
-/* 103 */
+/* 99 */
 /***/ (function(module, exports, __webpack_require__) {
 
 	/* WEBPACK VAR INJECTION */(function(global) {'use strict';
 	
-	var customEvent = __webpack_require__(104);
-	var eventmap = __webpack_require__(105);
+	var customEvent = __webpack_require__(100);
+	var eventmap = __webpack_require__(101);
 	var doc = global.document;
 	var addEvent = addEventEasy;
 	var removeEvent = removeEventEasy;
@@ -4147,7 +3682,7 @@ return /******/ (function(modules) { // webpackBootstrap
 	/* WEBPACK VAR INJECTION */}.call(exports, (function() { return this; }())))
 
 /***/ }),
-/* 104 */
+/* 100 */
 /***/ (function(module, exports) {
 
 	/* WEBPACK VAR INJECTION */(function(global) {
@@ -4173,7 +3708,7 @@ return /******/ (function(modules) { // webpackBootstrap
 	module.exports = useNative() ? NativeCustomEvent :
 	
 	// IE >= 9
-	'function' === typeof document.createEvent ? function CustomEvent (type, params) {
+	'undefined' !== typeof document && 'function' === typeof document.createEvent ? function CustomEvent (type, params) {
 	  var e = document.createEvent('CustomEvent');
 	  if (params) {
 	    e.initCustomEvent(type, params.bubbles, params.cancelable, params.detail);
@@ -4202,7 +3737,7 @@ return /******/ (function(modules) { // webpackBootstrap
 	/* WEBPACK VAR INJECTION */}.call(exports, (function() { return this; }())))
 
 /***/ }),
-/* 105 */
+/* 101 */
 /***/ (function(module, exports) {
 
 	/* WEBPACK VAR INJECTION */(function(global) {'use strict';
@@ -4222,7 +3757,7 @@ return /******/ (function(modules) { // webpackBootstrap
 	/* WEBPACK VAR INJECTION */}.call(exports, (function() { return this; }())))
 
 /***/ }),
-/* 106 */
+/* 102 */
 /***/ (function(module, exports) {
 
 	'use strict';
@@ -4261,7 +3796,7 @@ return /******/ (function(modules) { // webpackBootstrap
 
 
 /***/ }),
-/* 107 */
+/* 103 */
 /***/ (function(module, exports) {
 
 	'use strict';
@@ -4278,7 +3813,7 @@ return /******/ (function(modules) { // webpackBootstrap
 	};
 
 /***/ }),
-/* 108 */
+/* 104 */
 /***/ (function(module, exports, __webpack_require__) {
 
 	'use strict';
@@ -4288,15 +3823,15 @@ return /******/ (function(modules) { // webpackBootstrap
 	});
 	exports.getScrollBarWidth = exports.sort = exports.insertBeforeSibling = exports.appendSibling = exports.remove = exports.on = exports.empty = exports.css = exports.getLongestRow = exports.touchy = exports.getTouchyEvent = undefined;
 	
-	var _keys = __webpack_require__(109);
+	var _keys = __webpack_require__(105);
 	
 	var _keys2 = _interopRequireDefault(_keys);
 	
-	var _from = __webpack_require__(78);
+	var _from = __webpack_require__(74);
 	
 	var _from2 = _interopRequireDefault(_from);
 	
-	var _crossvent = __webpack_require__(113);
+	var _crossvent = __webpack_require__(99);
 	
 	var _crossvent2 = _interopRequireDefault(_crossvent);
 	
@@ -4451,28 +3986,28 @@ return /******/ (function(modules) { // webpackBootstrap
 	};
 
 /***/ }),
-/* 109 */
+/* 105 */
 /***/ (function(module, exports, __webpack_require__) {
 
-	module.exports = { "default": __webpack_require__(110), __esModule: true };
+	module.exports = { "default": __webpack_require__(106), __esModule: true };
 
 /***/ }),
-/* 110 */
+/* 106 */
 /***/ (function(module, exports, __webpack_require__) {
 
-	__webpack_require__(111);
-	module.exports = __webpack_require__(17).Object.keys;
+	__webpack_require__(107);
+	module.exports = __webpack_require__(13).Object.keys;
 
 
 /***/ }),
-/* 111 */
+/* 107 */
 /***/ (function(module, exports, __webpack_require__) {
 
 	// 19.1.2.14 Object.keys(O)
-	var toObject = __webpack_require__(52);
-	var $keys = __webpack_require__(36);
+	var toObject = __webpack_require__(48);
+	var $keys = __webpack_require__(32);
 	
-	__webpack_require__(112)('keys', function () {
+	__webpack_require__(108)('keys', function () {
 	  return function keys(it) {
 	    return $keys(toObject(it));
 	  };
@@ -4480,13 +4015,13 @@ return /******/ (function(modules) { // webpackBootstrap
 
 
 /***/ }),
-/* 112 */
+/* 108 */
 /***/ (function(module, exports, __webpack_require__) {
 
 	// most Object methods by ES6 should accept primitives
-	var $export = __webpack_require__(15);
-	var core = __webpack_require__(17);
-	var fails = __webpack_require__(26);
+	var $export = __webpack_require__(11);
+	var core = __webpack_require__(13);
+	var fails = __webpack_require__(22);
 	module.exports = function (KEY, exec) {
 	  var fn = (core.Object || {})[KEY] || Object[KEY];
 	  var exp = {};
@@ -4494,189 +4029,6 @@ return /******/ (function(modules) { // webpackBootstrap
 	  $export($export.S + $export.F * fails(function () { fn(1); }), 'Object', exp);
 	};
 
-
-/***/ }),
-/* 113 */
-/***/ (function(module, exports, __webpack_require__) {
-
-	/* WEBPACK VAR INJECTION */(function(global) {'use strict';
-	
-	var customEvent = __webpack_require__(114);
-	var eventmap = __webpack_require__(115);
-	var doc = global.document;
-	var addEvent = addEventEasy;
-	var removeEvent = removeEventEasy;
-	var hardCache = [];
-	
-	if (!global.addEventListener) {
-	  addEvent = addEventHard;
-	  removeEvent = removeEventHard;
-	}
-	
-	module.exports = {
-	  add: addEvent,
-	  remove: removeEvent,
-	  fabricate: fabricateEvent
-	};
-	
-	function addEventEasy (el, type, fn, capturing) {
-	  return el.addEventListener(type, fn, capturing);
-	}
-	
-	function addEventHard (el, type, fn) {
-	  return el.attachEvent('on' + type, wrap(el, type, fn));
-	}
-	
-	function removeEventEasy (el, type, fn, capturing) {
-	  return el.removeEventListener(type, fn, capturing);
-	}
-	
-	function removeEventHard (el, type, fn) {
-	  var listener = unwrap(el, type, fn);
-	  if (listener) {
-	    return el.detachEvent('on' + type, listener);
-	  }
-	}
-	
-	function fabricateEvent (el, type, model) {
-	  var e = eventmap.indexOf(type) === -1 ? makeCustomEvent() : makeClassicEvent();
-	  if (el.dispatchEvent) {
-	    el.dispatchEvent(e);
-	  } else {
-	    el.fireEvent('on' + type, e);
-	  }
-	  function makeClassicEvent () {
-	    var e;
-	    if (doc.createEvent) {
-	      e = doc.createEvent('Event');
-	      e.initEvent(type, true, true);
-	    } else if (doc.createEventObject) {
-	      e = doc.createEventObject();
-	    }
-	    return e;
-	  }
-	  function makeCustomEvent () {
-	    return new customEvent(type, { detail: model });
-	  }
-	}
-	
-	function wrapperFactory (el, type, fn) {
-	  return function wrapper (originalEvent) {
-	    var e = originalEvent || global.event;
-	    e.target = e.target || e.srcElement;
-	    e.preventDefault = e.preventDefault || function preventDefault () { e.returnValue = false; };
-	    e.stopPropagation = e.stopPropagation || function stopPropagation () { e.cancelBubble = true; };
-	    e.which = e.which || e.keyCode;
-	    fn.call(el, e);
-	  };
-	}
-	
-	function wrap (el, type, fn) {
-	  var wrapper = unwrap(el, type, fn) || wrapperFactory(el, type, fn);
-	  hardCache.push({
-	    wrapper: wrapper,
-	    element: el,
-	    type: type,
-	    fn: fn
-	  });
-	  return wrapper;
-	}
-	
-	function unwrap (el, type, fn) {
-	  var i = find(el, type, fn);
-	  if (i) {
-	    var wrapper = hardCache[i].wrapper;
-	    hardCache.splice(i, 1); // free up a tad of memory
-	    return wrapper;
-	  }
-	}
-	
-	function find (el, type, fn) {
-	  var i, item;
-	  for (i = 0; i < hardCache.length; i++) {
-	    item = hardCache[i];
-	    if (item.element === el && item.type === type && item.fn === fn) {
-	      return i;
-	    }
-	  }
-	}
-	
-	/* WEBPACK VAR INJECTION */}.call(exports, (function() { return this; }())))
-
-/***/ }),
-/* 114 */
-/***/ (function(module, exports) {
-
-	/* WEBPACK VAR INJECTION */(function(global) {
-	var NativeCustomEvent = global.CustomEvent;
-	
-	function useNative () {
-	  try {
-	    var p = new NativeCustomEvent('cat', { detail: { foo: 'bar' } });
-	    return  'cat' === p.type && 'bar' === p.detail.foo;
-	  } catch (e) {
-	  }
-	  return false;
-	}
-	
-	/**
-	 * Cross-browser `CustomEvent` constructor.
-	 *
-	 * https://developer.mozilla.org/en-US/docs/Web/API/CustomEvent.CustomEvent
-	 *
-	 * @public
-	 */
-	
-	module.exports = useNative() ? NativeCustomEvent :
-	
-	// IE >= 9
-	'undefined' !== typeof document && 'function' === typeof document.createEvent ? function CustomEvent (type, params) {
-	  var e = document.createEvent('CustomEvent');
-	  if (params) {
-	    e.initCustomEvent(type, params.bubbles, params.cancelable, params.detail);
-	  } else {
-	    e.initCustomEvent(type, false, false, void 0);
-	  }
-	  return e;
-	} :
-	
-	// IE <= 8
-	function CustomEvent (type, params) {
-	  var e = document.createEventObject();
-	  e.type = type;
-	  if (params) {
-	    e.bubbles = Boolean(params.bubbles);
-	    e.cancelable = Boolean(params.cancelable);
-	    e.detail = params.detail;
-	  } else {
-	    e.bubbles = false;
-	    e.cancelable = false;
-	    e.detail = void 0;
-	  }
-	  return e;
-	}
-	
-	/* WEBPACK VAR INJECTION */}.call(exports, (function() { return this; }())))
-
-/***/ }),
-/* 115 */
-/***/ (function(module, exports) {
-
-	/* WEBPACK VAR INJECTION */(function(global) {'use strict';
-	
-	var eventmap = [];
-	var eventname = '';
-	var ron = /^on/;
-	
-	for (eventname in global) {
-	  if (ron.test(eventname)) {
-	    eventmap.push(eventname.slice(2));
-	  }
-	}
-	
-	module.exports = eventmap;
-	
-	/* WEBPACK VAR INJECTION */}.call(exports, (function() { return this; }())))
 
 /***/ })
 /******/ ])
