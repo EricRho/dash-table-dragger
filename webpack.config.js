@@ -35,8 +35,7 @@ module.exports = {
         loader: 'babel',
         include: projectRoot,
         exclude: /node_modules/
-      },
-      { test: /\.css$/, loader: "style-loader!css-loader" }
+      }
     ]
   },
   eslint: {
